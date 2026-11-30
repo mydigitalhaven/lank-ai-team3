@@ -286,7 +286,7 @@ export default function Home() {
                     </span>
 
                     <h3 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
-                      Let's understand
+                      Let&apos;s understand each other
                       <br />
                       each other.
                     </h3>
