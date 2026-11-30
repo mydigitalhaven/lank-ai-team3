@@ -21,6 +21,7 @@ export default function Home() {
   const [inputText, setInputText] = useState("");
   const [translatedText, setTranslatedText] = useState("");
   const [isTranslating, setIsTranslating] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   async function handleTranslate() {
     if (!inputText.trim()) {
@@ -52,6 +53,11 @@ export default function Home() {
     setTargetLanguage(sourceLanguage);
   }
 
+  function handleMenuSelect(itemName: string) {
+    setActiveMenu(itemName);
+    setIsMobileMenuOpen(false);
+  }
+
   return (
     <main className="min-h-screen overflow-x-hidden bg-[#f5f3ff] text-slate-800 md:flex">
 
@@ -75,16 +81,33 @@ export default function Home() {
           </div>
         </div>
 
-        <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.22em] text-violet-300/60">
-          Workspace
-        </p>
+        {/* LANK SPACE HEADING AND MOBILE MENU BUTTON */}
+        <div className="mb-3 flex items-center justify-between px-3">
+          <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-violet-300/60">
+            LANK Space
+          </p>
+
+          <button
+            type="button"
+            onClick={() => setIsMobileMenuOpen((current) => !current)}
+            aria-label={isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMobileMenuOpen}
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/10 text-xl text-white transition hover:bg-white/20 md:hidden"
+          >
+            {isMobileMenuOpen ? "✕" : "☰"}
+          </button>
+        </div>
 
         {/* NAVIGATION */}
-        <nav className="flex gap-2 overflow-x-auto pb-2 md:flex-col md:overflow-visible md:pb-0">
+        <nav
+          className={`${
+            isMobileMenuOpen ? "flex" : "hidden"
+          } flex-col gap-2 pb-2 md:flex md:overflow-visible md:pb-0`}
+        >
           {menuItems.map((item) => (
             <button
               key={item.name}
-              onClick={() => setActiveMenu(item.name)}
+              onClick={() => handleMenuSelect(item.name)}
               className={`group flex shrink-0 items-center gap-3 rounded-2xl px-4 py-3 text-left text-xs font-semibold transition-all duration-200 md:w-full md:text-sm ${
                 activeMenu === item.name
                   ? "bg-gradient-to-r from-violet-600 to-indigo-500 text-white shadow-lg shadow-violet-950/40"
@@ -130,7 +153,7 @@ export default function Home() {
             U
           </div>
           <div>
-            <p className="text-sm font-semibold">My Workspace</p>
+            <p className="text-sm font-semibold">My LANK Space</p>
             <p className="text-[11px] text-violet-200/60">
               Personal account
             </p>
@@ -152,7 +175,7 @@ export default function Home() {
           <header className="mb-7 flex items-center justify-between gap-3">
             <div>
               <p className="text-xs font-medium text-slate-400">
-                Workspace / {activeMenu}
+                Converse / {activeMenu}
               </p>
               <h2 className="mt-1 text-xl font-extrabold tracking-tight text-[#21194e] sm:text-2xl">
                 {activeMenu}
@@ -189,7 +212,7 @@ export default function Home() {
 
                   <p className="mt-4 max-w-xl text-sm leading-7 text-indigo-100 sm:text-base">
                     Break language barriers with a smarter way to communicate.
-                    Explore African and global languages in one workspace.
+                    Explore African and global languages in one platform.
                   </p>
 
                   <div className="mt-6 flex flex-wrap gap-3 text-xs font-semibold text-indigo-100">
@@ -286,9 +309,7 @@ export default function Home() {
                     </span>
 
                     <h3 className="mt-3 text-2xl font-extrabold tracking-tight sm:text-3xl">
-                      Let&apos;s understand each other
-                      <br />
-                      each other.
+                      Let&apos;s understand each other.
                     </h3>
 
                     <p className="mt-2 max-w-xs text-xs leading-6 text-violet-100 sm:text-sm">
@@ -509,7 +530,7 @@ export default function Home() {
                 </h3>
 
                 <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500">
-                  This section is part of the LANK AI workspace and will be
+                  This section is part of the LANK AI platform and will be
                   implemented in a later development stage.
                 </p>
 
